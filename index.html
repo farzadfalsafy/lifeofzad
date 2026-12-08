@@ -214,7 +214,7 @@ const chapters=[
 ];
 const P={sun:"#ffc93c",coral:"#ff5a3c",deep:"#1c1a33",teal:"#1f8a7a",sky:"#8fd3ff",pink:"#ff9ebb",leaf:"#3fa66b",sand:"#ffe3b3",plum:"#5a3a6e"};
 const posts=[
-  {tag:"Journey",d:[2026,12,7],min:4,art:"sunrise",img:"images/dayone.jpg",pos:"50% 40%",alt:["A family holiday portrait in matching sweaters in front of a Christmas tree","عکس خانوادگی تعطیلات با پلیورهای هماهنگ جلوی درخت کریسمس"],
+  {tag:"Journey",d:[2026,12,7],min:4,art:"dayone",
    t:["Day one: why I'm starting this blog","روز اول: چرا این وبلاگ را شروع می‌کنم"],
    ex:["Every journey needs a first page. Here's why I'm writing mine down.","هر سفری به یک صفحه‌ی اول نیاز دارد. این‌جا می‌گویم چرا مسیرم را می‌نویسم."],
    body:[["I've shared bits of my life on Instagram for a while, but a photo only holds a moment. I wanted somewhere for the longer story: what happened before the picture, what I was thinking, and what came next.","So this is it. Life of Zad is where I'll keep track of the journey: being a husband and a dad, the trips, the camping weekends, the food, and the lessons I don't want to forget.","If you came over from Instagram, welcome."],
@@ -259,6 +259,20 @@ const fmt=([y,m,d])=>new Date(y,m-1,d).toLocaleDateString(L?"fa-IR":"en-US",L?{d
 const tg=t=>L?TAG[t]:t;
 const meta=p=>`${tg(p.tag)} · ${fmt(p.d)} · ${num(p.min)} ${UI.min[L]}`;
 const art={
+  dayone:()=>`<defs><linearGradient id="dsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff8a5c"/></linearGradient><linearGradient id="dwat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a9fd8"/><stop offset="1" stop-color="#1f5f8f"/></linearGradient></defs>
+<rect width="400" height="300" fill="url(#dsky)"/>
+<circle cx="300" cy="78" r="38" fill="#fff3c4"/>
+<polyline points="196,96 222,84 244,90 266,66 290,72" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>${[[196,96],[222,84],[244,90],[266,66],[290,72]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.5" fill="#fff"/>`).join("")}
+<path d="M0 170L60 112L110 150L170 96L235 160L300 118L400 170V300H0Z" fill="#7a5a8c" opacity=".55"/>
+<path d="M156 150H324L344 214H136Z" fill="#d8d3cc"/><path d="M156 150H324V158H156Z" fill="${P.deep}"/><path d="M226 214q14-34 28 0" fill="#bfe3f5" opacity=".8"/>${[0,1,2,3].map(i=>`<rect x="${168+i*42}" y="166" width="16" height="48" fill="#bdb6ad"/>`).join("")}
+<path d="M0 178H150V214H0Z" fill="url(#dwat)"/><path d="M8 190h40M60 200h52M20 206h30" stroke="#fff" stroke-width="2" opacity=".5"/>
+<path d="M0 214H400V300H0Z" fill="#2f6b4a"/>
+${[[14,236,52],[44,226,64],[78,240,48],[330,232,56],[362,222,70],[392,238,50]].map(([x,y,h])=>`<path d="M${x} ${y-h}L${x+16} ${y}H${x-16}Z" fill="#163d2a"/><rect x="${x-2}" y="${y}" width="4" height="8" fill="#163d2a"/>`).join("")}
+<g transform="translate(92 214)"><path d="M0 46V18Q0 0 22 0H70Q92 0 98 22L102 46Z" fill="#3b3b40"/><path d="M8 34H96" stroke="#c7404f" stroke-width="3"/><rect x="40" y="10" width="20" height="16" rx="3" fill="#6a7a8c"/><rect x="6" y="-8" width="70" height="10" rx="4" fill="#26262b"/><circle cx="34" cy="48" r="11" fill="#1c1a33"/><circle cx="34" cy="48" r="4" fill="#9a9aa5"/><path d="M102 40H122" stroke="#26262b" stroke-width="4"/></g>
+<path d="M196 300L236 246H400V300Z" fill="#6b3b22"/><path d="M212 300L246 256H400V300Z" fill="#1f8a7a"/>
+<circle cx="300" cy="278" r="15" fill="#111"/><circle cx="300" cy="278" r="7" fill="#fff"/><text x="300" y="282" text-anchor="middle" font-size="10" font-weight="700" font-family="Outfit,sans-serif" fill="#111">8</text>
+<circle cx="352" cy="270" r="13" fill="#fff"/><circle cx="348" cy="266" r="4" fill="#fff" opacity=".9"/>
+<path d="M398 230L362 266" stroke="#e9c98a" stroke-width="6" stroke-linecap="round"/><path d="M366 262L360 268" stroke="#3a8fd6" stroke-width="6" stroke-linecap="round"/>`,
   sunrise:(id)=>`<rect width="400" height="300" fill="${P.sand}"/><circle cx="200" cy="210" r="90" fill="${P.sun}"/><path d="M0 220Q100 170 200 215T400 200V300H0Z" fill="${P.coral}"/><path d="M0 255Q120 215 240 250T400 245V300H0Z" fill="${P.deep}"/>`,
   coffee:()=>`<rect width="400" height="300" fill="${P.pink}"/><ellipse cx="200" cy="250" rx="130" ry="22" fill="#fff" opacity=".55"/><path d="M120 120H280L265 235Q262 250 245 250H155Q138 250 135 235Z" fill="#fff"/><path d="M280 145Q330 150 320 190Q312 215 272 210" fill="none" stroke="#fff" stroke-width="14"/><ellipse cx="200" cy="122" rx="80" ry="12" fill="#6b3b22"/><path d="M175 95q-12-20 0-40M215 95q-12-20 0-40" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/>`,
   city:()=>`<rect width="400" height="300" fill="${P.sky}"/><circle cx="310" cy="70" r="34" fill="${P.sun}"/>${[[20,140,50],[75,100,60],[140,160,45],[190,80,70],[265,130,55],[325,110,65]].map(([x,y,w],i)=>`<rect x="${x}" y="${y}" width="${w}" height="${300-y}" fill="${i%2?P.deep:P.plum}"/>`+Array.from({length:Math.floor((260-y)/30)},(_,r)=>`<rect x="${x+10}" y="${y+16+r*30}" width="${w-20}" height="8" fill="${P.sun}" opacity=".8"/>`).join("")).join("")}<rect y="270" width="400" height="30" fill="${P.coral}"/>`,
