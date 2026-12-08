@@ -84,7 +84,9 @@ nav .wrap{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;padding:10
 .grid6 span{position:absolute;left:8px;bottom:8px;right:8px;background:rgba(20,18,40,.75);color:#fff;font-size:13px;font-weight:500;padding:3px 8px;border-radius:8px;width:max-content;max-width:calc(100% - 16px)}
 .ig .btn.alt{color:#fff;box-shadow:inset 0 0 0 2px #fff}
 .about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,64px);align-items:center}
-.portrait{aspect-ratio:4/5;border-radius:24px;background:var(--panel);display:grid;place-items:center;border:3px dashed var(--line);text-align:center;padding:20px;color:var(--soft)}
+.portrait{margin:0}
+.portrait img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border-radius:24px}
+.portrait figcaption{font-size:13px;color:var(--soft);margin-top:8px}
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:24px 0 0;padding:0;list-style:none}
 .facts li{background:var(--panel);border-radius:14px;padding:14px 16px}
 .facts b{display:block;font-size:14px;color:var(--soft);font-weight:500}
@@ -170,7 +172,7 @@ dialog .x{position:absolute;top:12px;inset-inline-end:12px;width:44px;height:44p
 </div></section>
 
 <section class="band" id="about"><div class="wrap about">
-  <div class="portrait"><div><svg width="72" height="72" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="26" r="14" fill="none" stroke="currentColor" stroke-width="3"/><path d="M10 66c4-14 14-20 26-20s22 6 26 20" fill="none" stroke="currentColor" stroke-width="3"/></svg><p data-i="photo">Your photo goes here</p></div></div>
+  <figure class="portrait"><img src="images/about.jpg" alt="Farzad smiling and holding an APA 8-Ball Classic finalist plaque in a pool hall" data-alt-fa="فرزاد با لبخند و لوح فینالیست مسابقات بیلیارد APA در سالن بیلیارد"><figcaption><span data-i="phCredit">Photo</span>: <span class="ltr">Sandro Menzel Photography</span></figcaption></figure>
   <div>
     <div class="note" data-i="aNote">hi, I'm Farzad</div>
     <h2 data-i="aH">About me</h2>
@@ -180,7 +182,7 @@ dialog .x{position:absolute;top:12px;inset-inline-end:12px;width:44px;height:44p
       <li><b data-i="f1">Based in</b><span data-i="f1v">Bothell, Washington</span></li>
       <li><b data-i="f2">Day job</b><span data-i="f2v">Lead data engineer and data solutions architect</span></li>
       <li><b data-i="f3">Speaks</b><span data-i="f3v">Persian and English</span></li>
-      <li><b data-i="f4">Off the clock</b><span data-i="f4v">Amateur pool player</span></li>
+      <li><b data-i="f4">Off the clock</b><span data-i="f4v">Amateur pool player, 2025 APA regional finalist</span></li>
       <li style="grid-column:1/-1"><b data-i="f5">Say hi</b><a class="ltr" href="https://instagram.com/lifeofzad" target="_blank" rel="noopener">instagram.com/lifeofzad</a></li>
     </ul>
   </div>
@@ -221,8 +223,8 @@ const posts=[
   {tag:"Pool",d:[2026,12,5],min:6,art:"pool",img:"images/pool.jpg",pos:"50% 38%",alt:["Farzad lining up a shot at an APA league match","فرزاد در حال ضربه زدن در مسابقه‌ی لیگ APA"],credit:"Sandro Menzel Photography",
    t:["Chalk, cue, repeat: life as an amateur pool player","گچ، چوب، تکرار: زندگی یک بازیکن آماتور بیلیارد"],
    ex:["Why I keep coming back to the table, and what pool has taught me about patience.","چرا مدام به سراغ میز برمی‌گردم و بیلیارد درباره‌ی صبر به من چه یاد داده است."],
-   body:[["Pool is my favourite way to switch off. After a day of data and meetings, there's something calming about a table, a rack and nothing to think about but the next shot.","I play as an amateur in the APA league in Snohomish County, purely for the love of the game. I'm not a pro and I'm not trying to be. What keeps me hooked is that there's always something to improve: a cleaner break, better position play, or staying calm on the shot that matters.","Pool also feels a lot like my day job. You read the table, plan a few shots ahead, and adjust when the balls don't roll the way you expected. Always debugging, even with a cue in hand.","I'll use this corner of the blog to share my progress, the games and tables I enjoy, and the drills that are actually helping. If you play too, say hi on Instagram."],
-         ["بیلیارد بهترین راه من برای رها کردن ذهن است. بعد از یک روز پر از داده و جلسه، یک میز، چیدن توپ‌ها و فکر کردن فقط به ضربه‌ی بعدی آرامش خاصی دارد.","من به صورت آماتور در لیگ APA شهرستان اسنوهومیش و فقط از سر عشق به بازی، بیلیارد بازی می‌کنم. حرفه‌ای نیستم و قصدش را هم ندارم. چیزی که مرا درگیر نگه می‌دارد این است که همیشه جایی برای بهتر شدن هست: یک بریک تمیزتر، کنترل بهتر توپ سفید، یا آرام ماندن در ضربه‌ای که اهمیت دارد.","بیلیارد شباهت زیادی به کارم دارد. میز را می‌خوانی، چند ضربه جلوتر را برنامه‌ریزی می‌کنی و وقتی توپ‌ها آن‌طور که انتظار داشتی نمی‌چرخند، خودت را تطبیق می‌دهی. همیشه در حال دیباگ، حتی با چوب بیلیارد در دست.","از این گوشه‌ی وبلاگ برای اشتراک پیشرفتم، بازی‌ها و میزهایی که دوست دارم و تمرین‌هایی که واقعاً کمک می‌کنند استفاده می‌کنم. اگر شما هم بازی می‌کنید، در اینستاگرام سلام کنید."]]},
+   body:[["Pool is my favourite way to switch off. After a day of data and meetings, there's something calming about a table, a rack and nothing to think about but the next shot.","I play as an amateur in the APA league in Snohomish County, purely for the love of the game. A proud moment so far: finishing as a finalist at the 2025 APA 8-Ball Classic Fall Regional of the APA Poolplayer Championships. I'm not a pro and I'm not trying to be. What keeps me hooked is that there's always something to improve: a cleaner break, better position play, or staying calm on the shot that matters.","Pool also feels a lot like my day job. You read the table, plan a few shots ahead, and adjust when the balls don't roll the way you expected. Always debugging, even with a cue in hand.","I'll use this corner of the blog to share my progress, the games and tables I enjoy, and the drills that are actually helping. If you play too, say hi on Instagram."],
+         ["بیلیارد بهترین راه من برای رها کردن ذهن است. بعد از یک روز پر از داده و جلسه، یک میز، چیدن توپ‌ها و فکر کردن فقط به ضربه‌ی بعدی آرامش خاصی دارد.","من به صورت آماتور در لیگ APA شهرستان اسنوهومیش و فقط از سر عشق به بازی، بیلیارد بازی می‌کنم. یکی از لحظه‌های افتخارآمیز تا امروز: رسیدن به جمع فینالیست‌های مسابقات منطقه‌ای پاییز ۲۰۲۵ رقابت‌های ۸-Ball Classic در قهرمانی بازیکنان APA. حرفه‌ای نیستم و قصدش را هم ندارم. چیزی که مرا درگیر نگه می‌دارد این است که همیشه جایی برای بهتر شدن هست: یک بریک تمیزتر، کنترل بهتر توپ سفید، یا آرام ماندن در ضربه‌ای که اهمیت دارد.","بیلیارد شباهت زیادی به کارم دارد. میز را می‌خوانی، چند ضربه جلوتر را برنامه‌ریزی می‌کنی و وقتی توپ‌ها آن‌طور که انتظار داشتی نمی‌چرخند، خودت را تطبیق می‌دهی. همیشه در حال دیباگ، حتی با چوب بیلیارد در دست.","از این گوشه‌ی وبلاگ برای اشتراک پیشرفتم، بازی‌ها و میزهایی که دوست دارم و تمرین‌هایی که واقعاً کمک می‌کنند استفاده می‌کنم. اگر شما هم بازی می‌کنید، در اینستاگرام سلام کنید."]]},
   {tag:"Career",d:[2026,12,3],min:6,art:"bridge",img:"images/engineering.jpg",pos:"50% 62%",alt:["Farzad in a hard hat on a dam site, with a reservoir and mountains behind","فرزاد با کلاه ایمنی در محل یک سد، با مخزن آب و کوه‌ها در پس‌زمینه"],
    t:["From concrete to code: how I switched careers","از بتن تا کد: چطور شغلم را عوض کردم"],
    ex:["I was a licensed structural engineer. Then I went back to school for data science.","مهندس سازه‌ی دارای مجوز بودم. بعد برای علم داده به دانشگاه برگشتم."],
@@ -245,10 +247,10 @@ const FA={nJourney:"مسیر زندگی",nPosts:"نوشته‌ها",nIg:"این�
  heroBtn:"تازه‌ترین نوشته‌ها",jH:"مسیر تا امروز",jP:"زندگی در چند فصل. هر ایستگاهِ این مسیر نوشته‌های خودش را دارد؛ می‌توانید داستان را از ابتدا دنبال کنید یا از همین‌جا شروع کنید.",
  pH:"تازه‌ها از دفترچه",
  igNote:"در اینستاگرام",igH:"همراه شوید",igP:"سفر، کمپینگ، غذا و لحظه‌های خانوادگی در اینستاگرام هستند. داستان‌های بزرگ‌تر این‌جا.",igBtn:"باز کردن اینستاگرام",igNote2:"هایلایت‌های اینستاگرام به صورت تصویرسازی. در نسخه‌ی نهایی، عکس‌های واقعی نمایش داده می‌شود.",
- photo:"عکس شما این‌جا قرار می‌گیرد",aNote:"سلام، من فرزاد هستم",aH:"درباره من",
+ phCredit:"عکس",aNote:"سلام، من فرزاد هستم",aH:"درباره من",
  aP1:"من فرزاد هستم: همسر، پدر و مهندسی که بتن و فولاد را با داده عوض کرد. کارم را به عنوان مهندس سازه روی سدها، مخازن و پروژه‌های برق‌آبی شروع کردم، مجوز مهندسی حرفه‌ای (PE) را در کالیفرنیا و واشنگتن گرفتم و بعد برای کارشناسی ارشد علم داده به دانشگاه برگشتم. امروز به عنوان مهندس ارشد داده و معمار راهکارهای داده کار می‌کنم و در حال حاضر دکترای مدیریت کسب‌وکار (DBA) را در دانشگاه گرند کنیون می‌گذرانم.",
  aP2:"بیرون از کار، زندگی یعنی وقت گذراندن با خانواده، سفر، کمپینگ، آشپزی در خانه و کلی بیلیارد آماتور. این وبلاگ جایی است که همه‌ی این‌ها را می‌نویسم. ممنون که این‌جا هستید.",
- f1:"محل زندگی",f1v:"باتل، واشنگتن",f2:"شغل",f2v:"مهندس ارشد داده و معمار راهکارهای داده",f3:"زبان‌ها",f3v:"فارسی و انگلیسی",f4:"اوقات فراغت",f4v:"بازیکن آماتور بیلیارد",f5:"سلام کنید",
+ f1:"محل زندگی",f1v:"باتل، واشنگتن",f2:"شغل",f2v:"مهندس ارشد داده و معمار راهکارهای داده",f3:"زبان‌ها",f3v:"فارسی و انگلیسی",f4:"اوقات فراغت",f4v:"بازیکن آماتور بیلیارد، فینالیست منطقه‌ای APA در ۲۰۲۵",f5:"سلام کنید",
  sH:"همسفر شوید",sP:"نوشته‌های تازه را با ایمیل دریافت کنید، حدوداً ماهی یک بار.",sLabel:"آدرس ایمیل",sBtn:"عضویت",ftIg:"اینستاگرام"};
 const UI={min:["min read","دقیقه مطالعه"],empty:["No posts in this topic yet.","هنوز نوشته‌ای در این موضوع نیست."],ok:["Thanks! Sign-ups aren't connected in this preview yet, so nothing was sent.","ممنون! عضویت در این پیش‌نمایش هنوز وصل نشده، پس چیزی ارسال نشد."],bad:["Please enter a valid email address.","لطفاً یک آدرس ایمیل معتبر وارد کنید."],on:["on Instagram","در اینستاگرام"],filter:["Filter posts by topic","فیلتر نوشته‌ها بر اساس موضوع"],close:["Close","بستن"]};
 const tags=["All",...new Set(posts.map(p=>p.tag))];
@@ -315,7 +317,7 @@ const setLang=l=>{
   langBtn.textContent=L?"English":"فارسی";langBtn.lang=L?"en":"fa";
   langBtn.setAttribute("aria-label",L?"Switch to English":"تغییر زبان به فارسی");
   document.getElementById("close").setAttribute("aria-label",UI.close[L]);
-  const hi=document.querySelector('.heroimg');if(hi){hi.dataset.altEn=hi.dataset.altEn||hi.alt;hi.alt=L?hi.dataset.altFa:hi.dataset.altEn}
+  document.querySelectorAll('img[data-alt-fa]').forEach(hi=>{hi.dataset.altEn=hi.dataset.altEn||hi.alt;hi.alt=L?hi.dataset.altFa:hi.dataset.altEn})
   msg.textContent="";
   try{localStorage.setItem("lz-lang",L?"fa":"en")}catch(e){}
   render();
