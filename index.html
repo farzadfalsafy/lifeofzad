@@ -229,11 +229,6 @@ const posts=[
    ex:["I was a licensed structural engineer. Then I went back to school for data science.","مهندس سازه‌ی دارای مجوز بودم. بعد برای علم داده به دانشگاه برگشتم."],
    body:[["My first career was structural engineering: modelling dams, reservoirs and hydroelectric structures, and checking they'd stand up to earthquakes and floods. I earned my PE license in California and then Washington.","Somewhere along the way I realised the part I loved most was the data and the models behind the designs. So I went back to school for a master's in data science.","This post is the story of that switch: why I made it, what was harder than expected, and what I'd tell anyone thinking about doing the same."],
          ["اولین شغلم مهندسی سازه بود: مدل‌سازی سدها، مخازن و سازه‌های برق‌آبی و بررسی اینکه در برابر زلزله و سیل پایدار بمانند. مجوز مهندسی حرفه‌ای (PE) را ابتدا در کالیفرنیا و سپس در واشنگتن گرفتم.","در طول مسیر فهمیدم بخشی که بیشتر از همه دوستش دارم، داده‌ها و مدل‌های پشت طراحی‌هاست. پس برای کارشناسی ارشد علم داده به دانشگاه برگشتم.","این نوشته داستان همین تغییر است: چرا این کار را کردم، چه چیزهایی سخت‌تر از انتظارم بود و به کسی که به چنین تغییری فکر می‌کند چه می‌گویم."]]},
-  {tag:"Travel",d:[2026,11,26],min:5,art:"waves",
-   t:["Lopez Island: slowing down on the San Juans","جزیره‌ی لوپز: آرام گرفتن در جزایر سن‌خوان"],
-   ex:["A ferry ride from home and a different pace of life.","یک سفر کوتاه با کشتی از خانه، و ریتمی متفاوت از زندگی."],
-   body:[["Lopez Island is one of my favourite places close to home. You get off the ferry and everything slows down.","Here's where we went, what we ate, and what to know before you go."],
-         ["جزیره‌ی لوپز یکی از جاهای مورد علاقه‌ی من نزدیک خانه است. از کشتی که پیاده می‌شوی، همه‌چیز آرام‌تر می‌شود.","این‌جا می‌گویم کجا رفتیم، چه خوردیم و پیش از رفتن چه چیزهایی را باید بدانید."]]},
   {tag:"Outdoors",d:[2026,11,18],min:7,art:"mountain",img:"images/camping.jpg",pos:"50% 55%",alt:["Our camper trailer and SUV parked under tall evergreens","تریلر کمپینگ و ماشین ما زیر درختان بلند همیشه‌سبز"],
    t:["Camping with the family: what we pack","کمپینگ با خانواده: چه چیزهایی با خود می‌بریم"],
    ex:["Our checklist, our favourite spots, and what we've learned the hard way.","فهرست وسایل، جاهای محبوبمان و چیزهایی که به سختی یاد گرفتیم."],
@@ -243,12 +238,7 @@ const posts=[
    t:["Home sweet home: what's cooking this month","خانه‌ی شیرین: این ماه چه می‌پزیم"],
    ex:["The dishes and drinks on repeat at our place right now.","غذاها و نوشیدنی‌هایی که این روزها مدام در خانه‌مان تکرار می‌شوند."],
    body:[["Some of the best moments happen around our own table. For the holidays that means a smoked prime rib with a thick herb crust, sliced right on the board.","Here are the dishes and drinks we keep coming back to."],
-         ["بعضی از بهترین لحظه‌ها دور میز خودمان اتفاق می‌افتد. در تعطیلات یعنی یک دنده‌ی گوساله‌ی دودی با پوشش ضخیم سبزیجات که همان‌جا روی تخته برش می‌خورد.","این‌ها غذاها و نوشیدنی‌هایی هستند که مدام به سراغشان برمی‌گردیم."]]},
-  {tag:"Travel",d:[2026,11,2],min:6,art:"city",
-   t:["Notes from the UK and Florida","یادداشت‌هایی از بریتانیا و فلوریدا"],
-   ex:["Two very different trips, one camera roll.","دو سفر بسیار متفاوت، یک گالری عکس."],
-   body:[["The United Kingdom and Florida: these two trips couldn't have been more different.","Here are the highlights from each, and what I'd do again."],
-         ["بریتانیا و فلوریدا: این دو سفر نمی‌توانستند از این متفاوت‌تر باشند.","این‌جا نکات برجسته‌ی هر کدام را می‌گویم و اینکه چه کارهایی را دوباره انجام می‌دهم."]]}
+         ["بعضی از بهترین لحظه‌ها دور میز خودمان اتفاق می‌افتد. در تعطیلات یعنی یک دنده‌ی گوساله‌ی دودی با پوشش ضخیم سبزیجات که همان‌جا روی تخته برش می‌خورد.","این‌ها غذاها و نوشیدنی‌هایی هستند که مدام به سراغشان برمی‌گردیم."]]}
 ];
 const TAG={All:"همه",Journey:"مسیر",Pool:"بیلیارد",Career:"کار و حرفه",Travel:"سفر",Outdoors:"طبیعت‌گردی",Food:"غذا"};
 const FA={nJourney:"مسیر زندگی",nPosts:"نوشته‌ها",nIg:"اینستاگرام",nAbout:"درباره من",heroNote:"دفترچه‌ای از زندگی، قدم به قدم",
@@ -287,7 +277,7 @@ const chEl=document.getElementById("chapters");
 const fEl=document.getElementById("filters"),list=document.getElementById("list"),grid=document.getElementById("grid");
 let cur="All";
 try{cur=localStorage.getItem("lz-tag")||"All";if(!tags.includes(cur))cur="All"}catch(e){}
-const gk=[["city","United Kingdom","بریتانیا"],["waves","Florida","فلوریدا"],["tent","Camping","کمپینگ"],["mountain","Lopez Island","جزیره‌ی لوپز"],["food","Home sweet home","خانه‌ی شیرین"],["pool","Pool","بیلیارد"]];
+const gk=[["tent","Camping","کمپینگ"],["food","Home sweet home","خانه‌ی شیرین"],["pool","Pool","بیلیارد"],["mountain","Outdoors","طبیعت‌گردی"],["bridge","Engineering","مهندسی"],["sunrise","Life of Zad","Life of Zad"]];
 /* Live Instagram feed: paste the Behold JSON feed URL here once the site is hosted.
    Shows the latest 6 posts; if empty or unreachable, the illustrated stand-ins stay. */
 const IG_FEED="https://feeds.behold.so/gNqS0N5sM7e0m13C8Vyr";
