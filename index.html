@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Life of Zad</title>
+<meta name="claude:search" content="A personal lifestyle blog called Life of Zad that documents a life journey in chapters, with posts on career, travel, camping, food and amateur pool, readable in English or Farsi with a language switch. Readers browse a journey timeline from engineering to data, filter and open posts, see an Instagram-style photo grid linking to the lifeofzad account, and sign up for updates. It looks like an illustrated sunrise poster with a winding path, in coral, sun yellow and deep ink.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;800&family=Caveat:wght@600&family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, warm and personal: a diary someone is proud to share
+   IDEA a travel journal / trail map: life as a path walked in chapters, each a stop on the trail
+   PICTURE a sunrise over layered hills with a winding path and chapter markers climbing toward the sun
+   COLOUR white ground, coral #ff5a3c dominant fields, sun yellow #ffc93c support, deep ink #1c1a33 accent; night is the same trail at dusk
+   TYPE Outfit 800 for the name and titles, Outfit for text, Caveat for small handwritten journal notes
+   LAYOUT laptop: name across the top-left over a full-bleed scene; phone: name, scene, then chapters stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15132a);--ink:light-dark(#1c1a33,#f6f2ff);--soft:light-dark(#5b5872,#b9b4d4);--coral:#ff5a3c;--sun:#ffc93c;--deep:#1c1a33;--panel:light-dark(#fff4ee,#221f3d);--line:light-dark(#f0dcd2,#34305a);--sky1:light-dark(#ffd9b8,#2a2350);--sky2:light-dark(#ff9e7a,#5a3a6e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
+img,svg{max-width:100%}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.4vw,48px);font-weight:800}
+h3{font-size:22px;font-weight:700}
+.note{font-family:Caveat,cursive;font-size:24px;color:var(--coral);line-height:1.1}
+.muted{color:var(--soft)}
+.sample{font-size:13px;color:var(--soft);margin-top:10px}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.logo{font-weight:800;font-size:22px;text-decoration:none;letter-spacing:-.02em;margin-inline-end:auto;font-family:Outfit,sans-serif;display:flex;align-items:center;gap:8px}
+.logo i{width:14px;height:14px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 4px color-mix(in srgb,var(--coral) 45%,transparent)}
+.links{display:flex;gap:4px 18px;flex-wrap:wrap}
+.links a{text-decoration:none;font-weight:500;padding:8px 2px}
+.links a:hover{color:var(--coral)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:0;background:var(--coral);color:#fff;font:700 16px Outfit,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#e8472b}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.hero{position:relative;background:linear-gradient(var(--sky1),var(--sky2));overflow:hidden}
+.hero .fig{position:relative;height:clamp(420px,62vh,620px)}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .copy{position:absolute;inset-inline-start:max(5vw,16px);top:clamp(28px,6vh,64px);max-width:min(520px,90%);z-index:2}
+.hero h1{font-size:clamp(54px,9vw,104px);font-weight:800;font-family:Outfit,sans-serif;color:var(--deep)}
+:root[data-theme=dark] .hero h1{color:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hero h1{color:#fff}}
+.hero p{font-size:18px;margin:14px 0 20px;max-width:30em}
+.hero .row{display:flex;gap:10px;flex-wrap:wrap}
+.sunpulse{transform-origin:center;transform-box:fill-box;animation:pulse 6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+@media(prefers-reduced-motion:reduce){.sunpulse{animation:none}html{scroll-behavior:auto}}
+.chapters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:32px;position:relative}
+.chapters::before{content:"";position:absolute;left:0;right:0;top:15px;border-top:3px dashed var(--coral)}
+.ch{position:relative;padding-inline-end:18px}
+.ch .dot{width:32px;height:32px;border-radius:50%;background:var(--bg);border:3px solid var(--coral);display:grid;place-items:center;font-weight:800;font-size:14px;position:relative}
+.ch.now .dot{background:var(--coral);color:#fff}
+.ch .when{font-weight:700;margin:14px 0 4px;color:var(--coral)}
+.ch p{margin:6px 0 0;color:var(--soft)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:500 16px Outfit,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+:root[data-theme=dark] .chip[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:var(--deep)}
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.post{display:flex;flex-direction:column;background:var(--panel);border-radius:18px;overflow:hidden;cursor:pointer;border:0;padding:0;text-align:start;color:inherit;font:inherit}
+.post:hover .art{transform:scale(1.03)}
+.post .art{aspect-ratio:4/3;transition:transform .4s}
+.post .art svg{display:block;width:100%;height:100%}
+.post .body{padding:18px 20px 22px}
+.post .meta{font-size:14px;color:var(--soft);margin-bottom:6px}
+.post .tag{color:var(--coral);font-weight:700}
+.post p{margin:8px 0 0;color:var(--soft)}
+.empty{grid-column:1/-1;padding:32px;text-align:center;color:var(--soft)}
+.ig{background:var(--deep);color:#fff}
+.ig .head{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
+.ig .muted{color:#c9c4e6}
+.grid6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:28px}
+.grid6 a{display:block;aspect-ratio:1;border-radius:12px;overflow:hidden}
+.grid6 a{position:relative;text-decoration:none}
+.grid6 svg{display:block;width:100%;height:100%}
+.grid6 span{position:absolute;left:8px;bottom:8px;right:8px;background:rgba(20,18,40,.75);color:#fff;font-size:13px;font-weight:500;padding:3px 8px;border-radius:8px;width:max-content;max-width:calc(100% - 16px)}
+.ig .btn.alt{color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,64px);align-items:center}
+.portrait{aspect-ratio:4/5;border-radius:24px;background:var(--panel);display:grid;place-items:center;border:3px dashed var(--line);text-align:center;padding:20px;color:var(--soft)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:24px 0 0;padding:0;list-style:none}
+.facts li{background:var(--panel);border-radius:14px;padding:14px 16px}
+.facts b{display:block;font-size:14px;color:var(--soft);font-weight:500}
+.blank{color:var(--soft);font-style:italic}
+.join{background:var(--coral);color:#fff}
+.join .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+form{display:flex;gap:10px;flex-wrap:wrap}
+input{flex:1 1 220px;min-height:48px;border-radius:999px;border:2px solid #fff;padding:0 20px;font:16px Outfit,sans-serif;background:#fff;color:var(--deep)}
+.join .btn{background:var(--deep)}
+#msg{flex-basis:100%;margin:4px 0 0;font-weight:500;min-height:1.5em}
+footer{background:var(--deep);color:#c9c4e6;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+footer a{color:#fff}
+dialog{border:0;border-radius:22px;padding:0;max-width:min(720px,94vw);width:100%;background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(20,18,40,.6)}
+dialog .art{aspect-ratio:16/7}
+dialog .art svg{display:block;width:100%;height:100%}
+dialog .in{padding:24px clamp(20px,4vw,40px) 32px}
+dialog h3{font-size:clamp(28px,4vw,38px);margin:6px 0 14px}
+dialog .x{position:absolute;top:12px;inset-inline-end:12px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--deep);font-size:22px;cursor:pointer}
+.lang{min-height:40px;padding:0 14px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:700 15px Vazirmatn,Outfit,sans-serif;cursor:pointer}
+.lang:hover{background:var(--ink);color:var(--bg)}
+[dir=rtl] body{font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.8}
+[dir=rtl] h2,[dir=rtl] h3{letter-spacing:0;line-height:1.4}
+[dir=rtl] .note{font-family:Vazirmatn,sans-serif;font-size:19px;font-weight:500;line-height:1.5}
+[dir=rtl] .btn,[dir=rtl] .chip,[dir=rtl] input{font-family:Vazirmatn,sans-serif}
+[dir=rtl] .hero svg{transform:scaleX(-1)}
+[dir=rtl] .links a{font-weight:500}
+.ltr{direction:ltr;unicode-bidi:isolate}
+@media(max-width:900px){.posts{grid-template-columns:repeat(2,minmax(0,1fr))}.grid6{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:720px){.chapters{grid-template-columns:minmax(0,1fr);gap:22px}.chapters::before{top:0;bottom:0;inset-inline-start:15px;inset-inline-end:auto;border-top:0;border-left:3px dashed var(--coral)}.ch{display:grid;grid-template-columns:32px minmax(0,1fr);column-gap:16px}.ch .dot{grid-row:span 3}.ch .when{margin-top:2px}.about,.join .wrap{grid-template-columns:minmax(0,1fr)}.portrait{max-width:320px}}
+@media(max-width:600px){.posts{grid-template-columns:minmax(0,1fr)}.hero .fig{height:560px}.hero p{font-size:17px}.facts{grid-template-columns:minmax(0,1fr)}.links{width:100%;justify-content:space-between}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><i></i>lifeofzad</a>
+  <div class="links"><a href="#journey" data-i="nJourney">Journey</a><a href="#posts" data-i="nPosts">Posts</a><a href="#instagram" data-i="nIg">Instagram</a><a href="#about" data-i="nAbout">About</a></div>
+  <button class="lang" id="lang" type="button" lang="fa">فارسی</button>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="fig">
+    <svg id="scene" viewBox="0 0 1440 620" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+    <div class="copy">
+      <div class="note" data-i="heroNote">a journal, one step at a time</div>
+      <h1>Life of Zad</h1>
+      <p data-i="heroP">Full-time husband and dad, part-time data wrangler, always debugging life. Family, travel, camping, good food, a game of pool and the everyday moments in between, written down here and shared on Instagram.</p>
+      <div class="row"><a class="btn" href="#posts" data-i="heroBtn">Read the latest</a><a class="btn alt ltr" href="https://instagram.com/lifeofzad" target="_blank" rel="noopener">@lifeofzad</a></div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="journey"><div class="wrap">
+  <h2 data-i="jH">The journey so far</h2>
+  <p class="muted" style="max-width:40em" data-i="jP">Life in chapters. Each stop on the trail gets its own collection of posts, so you can follow the story from the start or jump in where you are.</p>
+  <div class="chapters" id="chapters"></div>
+</div></section>
+
+<section class="band" id="posts" style="padding-top:0"><div class="wrap">
+  <h2 data-i="pH">Latest from the journal</h2>
+  <div class="filters" id="filters" role="group" aria-label="Filter posts by topic"></div>
+  <div class="posts" id="list"></div>
+  <div class="sample" data-i="pNote">Starter drafts for you to rewrite, with topics taken from your Instagram highlights. Each opens in full when clicked.</div>
+</div></section>
+
+<section class="band ig" id="instagram"><div class="wrap">
+  <div class="head">
+    <div><div class="note" style="color:var(--sun)" data-i="igNote">on the gram</div><h2><span data-i="igH">Follow along</span> <span class="ltr">@lifeofzad</span></h2><p class="muted" style="margin:10px 0 0" data-i="igP">Travel, camping, food and family moments live on Instagram. The bigger stories live here.</p></div>
+    <a class="btn" href="https://instagram.com/lifeofzad" target="_blank" rel="noopener" data-i="igBtn">Open Instagram</a>
+  </div>
+  <div class="grid6" id="grid"></div>
+  <div class="sample" style="color:#c9c4e6" data-i="igNote2">Your Instagram highlights, drawn as stand-ins. On the live site these show your real photos.</div>
+</div></section>
+
+<section class="band" id="about"><div class="wrap about">
+  <div class="portrait"><div><svg width="72" height="72" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="26" r="14" fill="none" stroke="currentColor" stroke-width="3"/><path d="M10 66c4-14 14-20 26-20s22 6 26 20" fill="none" stroke="currentColor" stroke-width="3"/></svg><p data-i="photo">Your photo goes here</p></div></div>
+  <div>
+    <div class="note" data-i="aNote">hi, I'm Zad</div>
+    <h2 data-i="aH">About me</h2>
+    <p data-i="aP1">I'm Farzad: a husband, a dad, and an engineer who swapped concrete and steel for data. I started out as a structural engineer working on dams, reservoirs and hydroelectric projects, earned my PE license in California and Washington, then went back to school for a master's in data science. Today I work in data and analytics at Boeing.</p>
+    <p data-i="aP2">Outside work, life is family time, travel, camping, cooking at home and plenty of amateur pool. This blog is where I write it all down. Thanks for being here.</p>
+    <ul class="facts">
+      <li><b data-i="f1">Based in</b><span data-i="f1v">Bothell, Washington</span></li>
+      <li><b data-i="f2">Day job</b><span data-i="f2v">Data and analytics at Boeing</span></li>
+      <li><b data-i="f3">Speaks</b><span data-i="f3v">Persian and English</span></li>
+      <li><b data-i="f4">Off the clock</b><span data-i="f4v">Amateur pool player</span></li>
+      <li style="grid-column:1/-1"><b data-i="f5">Say hi</b><a class="ltr" href="https://instagram.com/lifeofzad" target="_blank" rel="noopener">instagram.com/lifeofzad</a></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band join"><div class="wrap">
+  <div><h2 data-i="sH">Come along for the ride</h2><p style="margin:10px 0 0" data-i="sP">Get new posts by email, about once a month.</p></div>
+  <form id="sub" novalidate>
+    <label for="email" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)" data-i="sLabel">Email address</label>
+    <input id="email" type="email" placeholder="you@example.com" autocomplete="email" dir="ltr">
+    <button class="btn" type="submit" data-i="sBtn">Subscribe</button>
+    <p id="msg" role="status"></p>
+  </form>
+</div></section>
+
+<footer class="band" style="padding-block:28px"><div class="wrap">
+  <span class="ltr">© <span id="yr"></span> lifeofzad</span>
+  <span><a href="https://instagram.com/lifeofzad" target="_blank" rel="noopener"><span data-i="ftIg">Instagram</span> <span class="ltr">@lifeofzad</span></a></span>
+</div></footer>
+
+<dialog id="dlg"><button class="x" id="close" aria-label="Close">×</button><div class="art" id="dArt"></div><div class="in"><div class="meta" id="dMeta" style="color:var(--soft)"></div><h3 id="dTitle"></h3><div id="dBody"></div></div></dialog>
+
+<script>
+{
+const chapters=[
+  {when:["The engineer","مهندس"],title:["Concrete and steel","بتن و فولاد"],text:["Structural engineering on dams, reservoirs and hydro plants. Licensed PE in California (2018) and Washington.","مهندسی سازه روی سدها، مخازن و نیروگاه‌های برق‌آبی. دارای مجوز مهندسی حرفه‌ای (PE) در کالیفرنیا (۲۰۱۸) و واشنگتن."]},
+  {when:["The switch","تغییر مسیر"],title:["Back to school","بازگشت به دانشگاه"],text:["A master's in data science and a new direction: from load cases to data models.","کارشناسی ارشد علم داده و مسیری تازه: از ترکیب بارها تا مدل‌های داده."]},
+  {when:["The data years","سال‌های داده"],title:["Data at Boeing","داده در بوئینگ"],text:["Leading data and analytics work, and learning everything I can about AI along the way.","هدایت کارهای داده و تحلیل، و یادگیری هر چه می‌توانم درباره‌ی هوش مصنوعی در این مسیر."]},
+  {when:["Now","اکنون"],title:["Life of Zad","Life of Zad"],text:["Husband, dad, traveller, camper and amateur pool player, based in Bothell, Washington. Documenting it all as it happens.","همسر، پدر، اهل سفر و کمپینگ و بازیکن آماتور بیلیارد، ساکن باتل، واشنگتن. ثبت همه‌چیز همان‌طور که اتفاق می‌افتد."],now:true}
+];
+const P={sun:"#ffc93c",coral:"#ff5a3c",deep:"#1c1a33",teal:"#1f8a7a",sky:"#8fd3ff",pink:"#ff9ebb",leaf:"#3fa66b",sand:"#ffe3b3",plum:"#5a3a6e"};
+const posts=[
+  {tag:"Journey",d:[2026,12,7],min:4,art:"sunrise",
+   t:["Day one: why I'm starting this blog","روز اول: چرا این وبلاگ را شروع می‌کنم"],
+   ex:["Every journey needs a first page. Here's why I'm writing mine down.","هر سفری به یک صفحه‌ی اول نیاز دارد. این‌جا می‌گویم چرا مسیرم را می‌نویسم."],
+   body:[["I've shared bits of my life on Instagram for a while, but a photo only holds a moment. I wanted somewhere for the longer story: what happened before the picture, what I was thinking, and what came next.","So this is it. Life of Zad is where I'll keep track of the journey: being a husband and a dad, the trips, the camping weekends, the food, and the lessons I don't want to forget.","If you came over from Instagram, welcome."],
+         ["مدتی است تکه‌هایی از زندگی‌ام را در اینستاگرام به اشتراک می‌گذارم، اما یک عکس فقط یک لحظه را نگه می‌دارد. جایی می‌خواستم برای داستان بلندتر: آنچه پیش از عکس اتفاق افتاد، آنچه در ذهنم بود و آنچه بعد از آن آمد.","پس این‌جاست. Life of Zad جایی است که مسیرم را ثبت می‌کنم: همسر و پدر بودن، سفرها، آخر هفته‌های کمپینگ، غذا و درس‌هایی که نمی‌خواهم فراموش کنم.","اگر از اینستاگرام آمده‌اید، خوش آمدید."]]},
+  {tag:"Pool",d:[2026,12,5],min:6,art:"pool",
+   t:["Chalk, cue, repeat: life as an amateur pool player","گچ، چوب، تکرار: زندگی یک بازیکن آماتور بیلیارد"],
+   ex:["Why I keep coming back to the table, and what pool has taught me about patience.","چرا مدام به سراغ میز برمی‌گردم و بیلیارد درباره‌ی صبر به من چه یاد داده است."],
+   body:[["Pool is my favourite way to switch off. After a day of data and meetings, there's something calming about a table, a rack and nothing to think about but the next shot.","I play as an amateur, purely for the love of the game. I'm not a pro and I'm not trying to be. What keeps me hooked is that there's always something to improve: a cleaner break, better position play, or staying calm on the shot that matters.","Pool also feels a lot like my day job. You read the table, plan a few shots ahead, and adjust when the balls don't roll the way you expected. Always debugging, even with a cue in hand.","I'll use this corner of the blog to share my progress, the games and tables I enjoy, and the drills that are actually helping. If you play too, say hi on Instagram."],
+         ["بیلیارد بهترین راه من برای رها کردن ذهن است. بعد از یک روز پر از داده و جلسه، یک میز، چیدن توپ‌ها و فکر کردن فقط به ضربه‌ی بعدی آرامش خاصی دارد.","من به صورت آماتور و فقط از سر عشق به بازی، بیلیارد بازی می‌کنم. حرفه‌ای نیستم و قصدش را هم ندارم. چیزی که مرا درگیر نگه می‌دارد این است که همیشه جایی برای بهتر شدن هست: یک بریک تمیزتر، کنترل بهتر توپ سفید، یا آرام ماندن در ضربه‌ای که اهمیت دارد.","بیلیارد شباهت زیادی به کارم دارد. میز را می‌خوانی، چند ضربه جلوتر را برنامه‌ریزی می‌کنی و وقتی توپ‌ها آن‌طور که انتظار داشتی نمی‌چرخند، خودت را تطبیق می‌دهی. همیشه در حال دیباگ، حتی با چوب بیلیارد در دست.","از این گوشه‌ی وبلاگ برای اشتراک پیشرفتم، بازی‌ها و میزهایی که دوست دارم و تمرین‌هایی که واقعاً کمک می‌کنند استفاده می‌کنم. اگر شما هم بازی می‌کنید، در اینستاگرام سلام کنید."]]},
+  {tag:"Career",d:[2026,12,3],min:6,art:"bridge",
+   t:["From concrete to code: how I switched careers","از بتن تا کد: چطور شغلم را عوض کردم"],
+   ex:["I was a licensed structural engineer. Then I went back to school for data science.","مهندس سازه‌ی دارای مجوز بودم. بعد برای علم داده به دانشگاه برگشتم."],
+   body:[["My first career was structural engineering: modelling dams, reservoirs and hydroelectric structures, and checking they'd stand up to earthquakes and floods. I earned my PE license in California and then Washington.","Somewhere along the way I realised the part I loved most was the data and the models behind the designs. So I went back to school for a master's in data science.","This post is the story of that switch: why I made it, what was harder than expected, and what I'd tell anyone thinking about doing the same."],
+         ["اولین شغلم مهندسی سازه بود: مدل‌سازی سدها، مخازن و سازه‌های برق‌آبی و بررسی اینکه در برابر زلزله و سیل پایدار بمانند. مجوز مهندسی حرفه‌ای (PE) را ابتدا در کالیفرنیا و سپس در واشنگتن گرفتم.","در طول مسیر فهمیدم بخشی که بیشتر از همه دوستش دارم، داده‌ها و مدل‌های پشت طراحی‌هاست. پس برای کارشناسی ارشد علم داده به دانشگاه برگشتم.","این نوشته داستان همین تغییر است: چرا این کار را کردم، چه چیزهایی سخت‌تر از انتظارم بود و به کسی که به چنین تغییری فکر می‌کند چه می‌گویم."]]},
+  {tag:"Travel",d:[2026,11,26],min:5,art:"waves",
+   t:["Lopez Island: slowing down on the San Juans","جزیره‌ی لوپز: آرام گرفتن در جزایر سن‌خوان"],
+   ex:["A ferry ride from home and a different pace of life.","یک سفر کوتاه با کشتی از خانه، و ریتمی متفاوت از زندگی."],
+   body:[["Lopez Island is one of my favourite places close to home. You get off the ferry and everything slows down.","Here's where we went, what we ate, and what to know before you go."],
+         ["جزیره‌ی لوپز یکی از جاهای مورد علاقه‌ی من نزدیک خانه است. از کشتی که پیاده می‌شوی، همه‌چیز آرام‌تر می‌شود.","این‌جا می‌گویم کجا رفتیم، چه خوردیم و پیش از رفتن چه چیزهایی را باید بدانید."]]},
+  {tag:"Outdoors",d:[2026,11,18],min:7,art:"mountain",
+   t:["Camping with the family: what we pack","کمپینگ با خانواده: چه چیزهایی با خود می‌بریم"],
+   ex:["Our checklist, our favourite spots, and what we've learned the hard way.","فهرست وسایل، جاهای محبوبمان و چیزهایی که به سختی یاد گرفتیم."],
+   body:[["Camping is one of our favourite ways to spend time together as a family.","This is the packing list we've refined over the years, plus the spots we keep going back to."],
+         ["کمپینگ یکی از راه‌های محبوب ما برای وقت گذراندن با هم به عنوان یک خانواده است.","این فهرست وسایلی است که در طول سال‌ها کامل‌ترش کرده‌ایم، به‌علاوه‌ی جاهایی که بارها به آن‌ها برمی‌گردیم."]]},
+  {tag:"Food",d:[2026,11,10],min:5,art:"food",
+   t:["Home sweet home: what's cooking this month","خانه‌ی شیرین: این ماه چه می‌پزیم"],
+   ex:["The dishes and drinks on repeat at our place right now.","غذاها و نوشیدنی‌هایی که این روزها مدام در خانه‌مان تکرار می‌شوند."],
+   body:[["Some of the best moments happen around our own table.","Here are the dishes and drinks we keep coming back to."],
+         ["بعضی از بهترین لحظه‌ها دور میز خودمان اتفاق می‌افتد.","این‌ها غذاها و نوشیدنی‌هایی هستند که مدام به سراغشان برمی‌گردیم."]]},
+  {tag:"Travel",d:[2026,11,2],min:6,art:"city",
+   t:["Notes from the UK and Florida","یادداشت‌هایی از بریتانیا و فلوریدا"],
+   ex:["Two very different trips, one camera roll.","دو سفر بسیار متفاوت، یک گالری عکس."],
+   body:[["The United Kingdom and Florida: these two trips couldn't have been more different.","Here are the highlights from each, and what I'd do again."],
+         ["بریتانیا و فلوریدا: این دو سفر نمی‌توانستند از این متفاوت‌تر باشند.","این‌جا نکات برجسته‌ی هر کدام را می‌گویم و اینکه چه کارهایی را دوباره انجام می‌دهم."]]}
+];
+const TAG={All:"همه",Journey:"مسیر",Pool:"بیلیارد",Career:"کار و حرفه",Travel:"سفر",Outdoors:"طبیعت‌گردی",Food:"غذا"};
+const FA={nJourney:"مسیر زندگی",nPosts:"نوشته‌ها",nIg:"اینستاگرام",nAbout:"درباره من",heroNote:"دفترچه‌ای از زندگی، قدم به قدم",
+ heroP:"همسر و پدرِ تمام‌وقت، تحلیلگر داده‌ی پاره‌وقت، همیشه در حال دیباگ کردن زندگی. خانواده، سفر، کمپینگ، غذای خوب، یک دست بیلیارد و لحظه‌های روزمره‌ی میان آن‌ها؛ این‌جا نوشته می‌شوند و در اینستاگرام به اشتراک گذاشته می‌شوند.",
+ heroBtn:"تازه‌ترین نوشته‌ها",jH:"مسیر تا امروز",jP:"زندگی در چند فصل. هر ایستگاهِ این مسیر نوشته‌های خودش را دارد؛ می‌توانید داستان را از ابتدا دنبال کنید یا از همین‌جا شروع کنید.",
+ pH:"تازه‌ها از دفترچه",pNote:"پیش‌نویس‌هایی برای بازنویسی، با موضوعاتی برگرفته از هایلایت‌های اینستاگرام. با کلیک روی هر نوشته، متن کامل باز می‌شود.",
+ igNote:"در اینستاگرام",igH:"همراه شوید",igP:"سفر، کمپینگ، غذا و لحظه‌های خانوادگی در اینستاگرام هستند. داستان‌های بزرگ‌تر این‌جا.",igBtn:"باز کردن اینستاگرام",igNote2:"هایلایت‌های اینستاگرام به صورت تصویرسازی. در نسخه‌ی نهایی، عکس‌های واقعی نمایش داده می‌شود.",
+ photo:"عکس شما این‌جا قرار می‌گیرد",aNote:"سلام، من زاد هستم",aH:"درباره من",
+ aP1:"من فرزاد هستم: همسر، پدر و مهندسی که بتن و فولاد را با داده عوض کرد. کارم را به عنوان مهندس سازه روی سدها، مخازن و پروژه‌های برق‌آبی شروع کردم، مجوز مهندسی حرفه‌ای (PE) را در کالیفرنیا و واشنگتن گرفتم و بعد برای کارشناسی ارشد علم داده به دانشگاه برگشتم. امروز در حوزه‌ی داده و تحلیل در بوئینگ کار می‌کنم.",
+ aP2:"بیرون از کار، زندگی یعنی وقت گذراندن با خانواده، سفر، کمپینگ، آشپزی در خانه و کلی بیلیارد آماتور. این وبلاگ جایی است که همه‌ی این‌ها را می‌نویسم. ممنون که این‌جا هستید.",
+ f1:"محل زندگی",f1v:"باتل، واشنگتن",f2:"شغل",f2v:"داده و تحلیل در بوئینگ",f3:"زبان‌ها",f3v:"فارسی و انگلیسی",f4:"اوقات فراغت",f4v:"بازیکن آماتور بیلیارد",f5:"سلام کنید",
+ sH:"همسفر شوید",sP:"نوشته‌های تازه را با ایمیل دریافت کنید، حدوداً ماهی یک بار.",sLabel:"آدرس ایمیل",sBtn:"عضویت",ftIg:"اینستاگرام"};
+const UI={min:["min read","دقیقه مطالعه"],empty:["No posts in this topic yet.","هنوز نوشته‌ای در این موضوع نیست."],ok:["Thanks! Sign-ups aren't connected in this preview yet, so nothing was sent.","ممنون! عضویت در این پیش‌نمایش هنوز وصل نشده، پس چیزی ارسال نشد."],bad:["Please enter a valid email address.","لطفاً یک آدرس ایمیل معتبر وارد کنید."],on:["on Instagram","در اینستاگرام"],filter:["Filter posts by topic","فیلتر نوشته‌ها بر اساس موضوع"],close:["Close","بستن"]};
+const tags=["All",...new Set(posts.map(p=>p.tag))];
+let L=0;
+const num=n=>L?n.toLocaleString("fa-IR"):String(n);
+const fmt=([y,m,d])=>new Date(y,m-1,d).toLocaleDateString(L?"fa-IR":"en-US",L?{day:"numeric",month:"long",year:"numeric"}:{month:"short",day:"numeric",year:"numeric"});
+const tg=t=>L?TAG[t]:t;
+const meta=p=>`${tg(p.tag)} · ${fmt(p.d)} · ${num(p.min)} ${UI.min[L]}`;
+const art={
+  sunrise:(id)=>`<rect width="400" height="300" fill="${P.sand}"/><circle cx="200" cy="210" r="90" fill="${P.sun}"/><path d="M0 220Q100 170 200 215T400 200V300H0Z" fill="${P.coral}"/><path d="M0 255Q120 215 240 250T400 245V300H0Z" fill="${P.deep}"/>`,
+  coffee:()=>`<rect width="400" height="300" fill="${P.pink}"/><ellipse cx="200" cy="250" rx="130" ry="22" fill="#fff" opacity=".55"/><path d="M120 120H280L265 235Q262 250 245 250H155Q138 250 135 235Z" fill="#fff"/><path d="M280 145Q330 150 320 190Q312 215 272 210" fill="none" stroke="#fff" stroke-width="14"/><ellipse cx="200" cy="122" rx="80" ry="12" fill="#6b3b22"/><path d="M175 95q-12-20 0-40M215 95q-12-20 0-40" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/>`,
+  city:()=>`<rect width="400" height="300" fill="${P.sky}"/><circle cx="310" cy="70" r="34" fill="${P.sun}"/>${[[20,140,50],[75,100,60],[140,160,45],[190,80,70],[265,130,55],[325,110,65]].map(([x,y,w],i)=>`<rect x="${x}" y="${y}" width="${w}" height="${300-y}" fill="${i%2?P.deep:P.plum}"/>`+Array.from({length:Math.floor((260-y)/30)},(_,r)=>`<rect x="${x+10}" y="${y+16+r*30}" width="${w-20}" height="8" fill="${P.sun}" opacity=".8"/>`).join("")).join("")}<rect y="270" width="400" height="30" fill="${P.coral}"/>`,
+  mountain:()=>`<rect width="400" height="300" fill="#ffd9b8"/><circle cx="90" cy="80" r="30" fill="${P.coral}"/><path d="M0 300L130 120L210 210L280 90L400 260V300Z" fill="${P.teal}"/><path d="M280 90L250 140L280 125L305 140Z" fill="#fff"/><path d="M0 300L120 220L220 280L320 230L400 280V300Z" fill="${P.deep}"/>`,
+  food:()=>`<rect width="400" height="300" fill="${P.sun}"/><ellipse cx="200" cy="165" rx="130" ry="100" fill="#fff"/><ellipse cx="200" cy="160" rx="96" ry="72" fill="${P.coral}"/><circle cx="170" cy="140" r="18" fill="${P.leaf}"/><circle cx="230" cy="170" r="14" fill="${P.leaf}"/><circle cx="210" cy="130" r="10" fill="${P.sand}"/><circle cx="175" cy="185" r="11" fill="${P.sand}"/>`,
+  plant:()=>`<rect width="400" height="300" fill="#d9f2e3"/><path d="M200 230V110" stroke="${P.leaf}" stroke-width="8"/><path d="M200 170Q140 160 130 110Q190 110 200 170ZM200 140Q260 130 275 80Q210 80 200 140Z" fill="${P.leaf}"/><path d="M150 220H250L238 290H162Z" fill="${P.coral}"/>`,
+  bridge:()=>`<rect width="400" height="300" fill="${P.sky}"/><path d="M0 120H400V300H0Z" fill="#3a8fd6"/><path d="M60 300V110H340V300Z" fill="#d8d3cc"/><path d="M60 110H340V128H60Z" fill="${P.deep}"/>${[0,1,2,3,4].map(i=>`<rect x="${92+i*52}" y="150" width="26" height="150" fill="#bdb6ad"/>`).join("")}<path d="M0 250Q100 235 200 250T400 245V300H0Z" fill="#ffffff" opacity=".6"/><rect x="250" y="40" width="80" height="50" rx="6" fill="${P.coral}"/><path d="M262 75L282 58L298 70L318 50" stroke="#fff" stroke-width="5" fill="none"/>`,
+  tent:()=>`<rect width="400" height="300" fill="#1f2a4a"/>${Array.from({length:18},(_,i)=>`<circle cx="${(i*73)%400}" cy="${(i*37)%140+10}" r="2" fill="#fff"/>`).join("")}<path d="M0 230L120 140L230 220L320 150L400 210V300H0Z" fill="${P.teal}"/><path d="M200 120L300 260H100Z" fill="${P.sun}"/><path d="M200 120L230 260H170Z" fill="${P.coral}"/><path d="M0 260H400V300H0Z" fill="${P.deep}"/>`,
+  pool:()=>`<rect width="400" height="300" fill="#1f7a4d"/><rect x="14" y="14" width="372" height="272" rx="18" fill="none" stroke="#6b3b22" stroke-width="20"/>${[[200,150,P.sun],[230,168,P.coral],[170,168,"#3a8fd6"],[200,186,P.deep],[260,186,P.plum]].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="16" fill="${c}"/><circle cx="${x-5}" cy="${y-5}" r="4" fill="#fff" opacity=".6"/>`).join("")}<circle cx="110" cy="150" r="16" fill="#fff"/><path d="M40 260L100 160" stroke="${P.sand}" stroke-width="8" stroke-linecap="round"/>`,
+  waves:()=>`<rect width="400" height="300" fill="${P.sky}"/><circle cx="280" cy="90" r="40" fill="${P.sun}"/>${[0,1,2].map(i=>`<path d="M0 ${170+i*40}q50-25 100 0t100 0t100 0t100 0V300H0Z" fill="${["#3a8fd6",P.teal,P.deep][i]}"/>`).join("")}`
+};
+const svg=(k)=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${art[k]()}</svg>`;
+
+const chEl=document.getElementById("chapters");
+const fEl=document.getElementById("filters"),list=document.getElementById("list"),grid=document.getElementById("grid");
+let cur="All";
+try{cur=localStorage.getItem("lz-tag")||"All";if(!tags.includes(cur))cur="All"}catch(e){}
+const gk=[["city","United Kingdom","بریتانیا"],["waves","Florida","فلوریدا"],["tent","Camping","کمپینگ"],["mountain","Lopez Island","جزیره‌ی لوپز"],["food","Home sweet home","خانه‌ی شیرین"],["pool","Pool","بیلیارد"]];
+/* Live Instagram feed: paste the Behold JSON feed URL here once the site is hosted.
+   Shows the latest 6 posts; if empty or unreachable, the illustrated stand-ins stay. */
+const IG_FEED="";
+let igPosts=null;
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const render=()=>{
+  chEl.innerHTML=chapters.map((c,i)=>`<div class="ch${c.now?" now":""}"><div class="dot">${num(i+1)}</div><div class="when">${c.when[L]}</div><h3>${c.title[L]}</h3><p>${c.text[L]}</p></div>`).join("");
+  fEl.setAttribute("aria-label",UI.filter[L]);
+  fEl.innerHTML=tags.map(t=>`<button class="chip" aria-pressed="${t===cur}" data-t="${t}">${tg(t)}</button>`).join("");
+  const shown=posts.map((p,i)=>[p,i]).filter(([p])=>cur==="All"||p.tag===cur);
+  list.innerHTML=shown.length?shown.map(([p,i])=>`<button class="post" data-i="${i}"><div class="art">${svg(p.art)}</div><div class="body"><div class="meta">${meta(p).replace(tg(p.tag),`<span class="tag">${tg(p.tag)}</span>`)}</div><h3>${p.t[L]}</h3><p>${p.ex[L]}</p></div></button>`).join(""):`<div class="empty">${UI.empty[L]}</div>`;
+  grid.innerHTML=igPosts?igPosts.map(x=>`<a href="${esc(x.link)}" target="_blank" rel="noopener" aria-label="${esc(x.alt)}"><img src="${esc(x.src)}" alt="${esc(x.alt)}" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover"></a>`).join(""):gk.map(([k,en,fa])=>{const l=L?fa:en;return `<a href="https://instagram.com/lifeofzad" target="_blank" rel="noopener" aria-label="${l} ${UI.on[L]}">${svg(k)}<span>${l}</span></a>`}).join("");
+};
+fEl.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cur=b.dataset.t;try{localStorage.setItem("lz-tag",cur)}catch(err){}render()});
+
+const EN={};document.querySelectorAll("[data-i]").forEach(el=>{EN[el.dataset.i]=el.textContent});
+const langBtn=document.getElementById("lang"),msg=document.getElementById("msg");
+const setLang=l=>{
+  L=l;const root=document.documentElement;
+  root.lang=L?"fa":"en";root.dir=L?"rtl":"ltr";
+  document.querySelectorAll("[data-i]").forEach(el=>{el.textContent=L?FA[el.dataset.i]:EN[el.dataset.i]});
+  langBtn.textContent=L?"English":"فارسی";langBtn.lang=L?"en":"fa";
+  langBtn.setAttribute("aria-label",L?"Switch to English":"تغییر زبان به فارسی");
+  document.getElementById("close").setAttribute("aria-label",UI.close[L]);
+  msg.textContent="";
+  try{localStorage.setItem("lz-lang",L?"fa":"en")}catch(e){}
+  render();
+};
+langBtn.addEventListener("click",()=>setLang(L?0:1));
+let start=0;try{start=localStorage.getItem("lz-lang")==="fa"?1:0}catch(e){}
+if(location.hash==="#fa")start=1;if(location.hash==="#en")start=0;
+setLang(start);
+if(IG_FEED){fetch(IG_FEED).then(r=>r.ok?r.json():Promise.reject()).then(d=>{
+  const ps=(d.posts||[]).slice(0,6).map(x=>({src:(x.sizes&&x.sizes.medium&&x.sizes.medium.mediaUrl)||x.thumbnailUrl||x.mediaUrl,link:x.permalink||"https://instagram.com/lifeofzad",alt:(x.caption||"Instagram post").slice(0,120)})).filter(x=>x.src);
+  if(ps.length){igPosts=ps;render();const n=document.querySelector('[data-i="igNote2"]');if(n)n.style.display="none"}}).catch(()=>{})}
+
+const dlg=document.getElementById("dlg");
+list.addEventListener("click",e=>{const b=e.target.closest(".post");if(!b)return;const p=posts[+b.dataset.i];
+  document.getElementById("dArt").innerHTML=svg(p.art);
+  document.getElementById("dMeta").textContent=meta(p);
+  document.getElementById("dTitle").textContent=p.t[L];
+  document.getElementById("dBody").innerHTML=p.body[L].map(x=>`<p>${x}</p>`).join("");
+  if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","")});
+document.getElementById("close").addEventListener("click",()=>dlg.close());
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+
+const sub=document.getElementById("sub");
+sub.addEventListener("submit",e=>{e.preventDefault();const v=document.getElementById("email").value.trim();
+  msg.textContent=/^\S+@\S+\.\S+$/.test(v)?UI.ok[L]:UI.bad[L]});
+document.getElementById("yr").textContent=new Date().getFullYear();
+
+/* hero scene: layered hills, sun, winding trail with chapter markers */
+let s=41;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+const hill=(y,amp,fill,op)=>{let d=`M0 ${y}`;for(let x=0;x<=1440;x+=180){d+=` Q${x+90} ${y-amp*(0.5+rnd())} ${x+180} ${y+amp*(rnd()-.5)*.6}`}return `<path d="${d} V620 H0Z" fill="${fill}" opacity="${op}"/>`};
+const trail="M760 620 C700 560 980 540 900 480 S700 430 860 380 S1060 330 1000 280";
+const marks=[[760,612],[905,478],[860,380],[1000,282]];
+document.getElementById("scene").innerHTML=
+ `<defs><radialGradient id="glow"><stop offset="0" stop-color="#fff3c4"/><stop offset="1" stop-color="#ffc93c" stop-opacity="0"/></radialGradient></defs>`+
+ `<circle cx="1060" cy="230" r="230" fill="url(#glow)"/><circle class="sunpulse" cx="1060" cy="230" r="105" fill="${P.sun}"/>`+
+ hill(330,60,"#ff9e7a",.9)+hill(400,70,P.coral,1)+hill(470,60,"#c7404f",1)+hill(540,50,P.deep,1)+
+ `<path d="${trail}" fill="none" stroke="${P.sand}" stroke-width="16" stroke-linecap="round"/><path d="${trail}" fill="none" stroke="${P.deep}" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round" opacity=".5"/>`+
+ marks.map(([x,y],i)=>`<g transform="translate(${x} ${y})"><path d="M0 0V-46" stroke="#fff" stroke-width="4"/><path d="M0 -46H${i===3?38:30}L${i===3?30:24} -36L${i===3?38:30} -26H0Z" fill="${i===3?P.sun:"#fff"}"/><circle r="7" fill="${i===3?P.sun:"#fff"}"/></g>`).join("")+
+ Array.from({length:7},()=>{const x=120+rnd()*500,y=560+rnd()*40,h=40+rnd()*40;return `<path d="M${x} ${y}l${h*.35} 0l-${h*.35} -${h}l-${h*.35} ${h}Z" fill="#0f0e22"/>`}).join("")+
+ `<g fill="#fff" opacity=".85"><path d="M260 150q20-18 40 0q20-18 40 0" stroke="#fff" stroke-width="3" fill="none"/><path d="M330 120q14-12 28 0q14-12 28 0" stroke="#fff" stroke-width="3" fill="none"/></g>`;
+}
+</script>
+</body>
+</html>
