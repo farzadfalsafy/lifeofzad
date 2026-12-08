@@ -279,7 +279,7 @@ try{cur=localStorage.getItem("lz-tag")||"All";if(!tags.includes(cur))cur="All"}c
 const gk=[["city","United Kingdom","بریتانیا"],["waves","Florida","فلوریدا"],["tent","Camping","کمپینگ"],["mountain","Lopez Island","جزیره‌ی لوپز"],["food","Home sweet home","خانه‌ی شیرین"],["pool","Pool","بیلیارد"]];
 /* Live Instagram feed: paste the Behold JSON feed URL here once the site is hosted.
    Shows the latest 6 posts; if empty or unreachable, the illustrated stand-ins stay. */
-const IG_FEED="";
+const IG_FEED="https://feeds.behold.so/gNqS0N5sM7e0m13C8Vyr";
 let igPosts=null;
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const render=()=>{
